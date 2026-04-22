@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Cancel in-flight runs for the same branch/PR when new commits land.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    # macos-14 = Apple Silicon (M1). Required — mlx-whisper has no x86_64 or Linux wheels.
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install portaudio (sounddevice build dep)
+        run: brew install portaudio
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Create venv
+        run: uv venv --python 3.11 .venv
+
+      - name: Install project + dev deps
+        run: |
+          source .venv/bin/activate
+          uv pip install -e ".[test,dev]"
+
+      - name: Ruff lint
+        run: |
+          source .venv/bin/activate
+          ruff check .
+
+      - name: Ruff format check
+        run: |
+          source .venv/bin/activate
+          ruff format --check .
+
+      - name: Mypy
+        run: |
+          source .venv/bin/activate
+          mypy open_jarvis
+
+      - name: Pytest (fast tests only — slow tests opt-in via `-m slow`)
+        run: |
+          source .venv/bin/activate
+          pytest --cov=open_jarvis --cov-report=term-missing --cov-report=xml
+
+      - name: Build wheel + sdist
+        run: uv build
+
+      - name: Upload distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.xml
+          if-no-files-found: ignore

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.local.speechtoprompt</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/tlopes/vcs/open-jarvis/.venv/bin/python</string>
+        <string>/Users/tlopes/vcs/open-jarvis/main.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/tlopes/vcs/open-jarvis</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>ProcessType</key>
+    <string>Interactive</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/tlopes/.claude/local:/Users/tlopes/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>HOME</key>
+        <string>/Users/tlopes</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/tlopes/Library/Logs/speech-to-prompt.out.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/tlopes/Library/Logs/speech-to-prompt.err.log</string>
+</dict>
+</plist>

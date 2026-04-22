@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.wav
+.DS_Store
+*.log
+
+# build artifacts
+dist/
+build/
+*.egg-info/
+
+# test + coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# type checker
+.mypy_cache/
+.ruff_cache/
+
+# per-user tool config
+.claude/
